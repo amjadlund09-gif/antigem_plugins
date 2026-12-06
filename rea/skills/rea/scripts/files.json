@@ -1,4 +1,4 @@
 {
- "version": "1.1.0",
+ "version": "1.1.1",
  "files": ["rea-setup.sh", "rea-mcp", "rea-shell", "rea-mcp-chroot", "rea-shell-chroot", "rea-filter.mjs", "groups.default.json"]
 }

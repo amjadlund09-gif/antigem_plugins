@@ -206,7 +206,17 @@ function serve() {
   const child = startRea(["mcp"]);
   const toChild = (message) => child.stdin.write(JSON.stringify(message) + "\n");
   const toClient = (message) => process.stdout.write(JSON.stringify(message) + "\n");
-  const toolError = (id, text) => toClient({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text }], isError: true } });
+  // MCP 2026-07-28 and later: a client (OpenCode 2.4+) refuses a result without resultType, and a list result without
+  // the cache hints ttlMs / cacheScope. REA adds them to its own answers; the ones this filter writes itself add them
+  // here (same values as REA: no caching, this client only) when the request came in that revision.
+  const answer = (message, result, { list = false } = {}) => toClient({
+    jsonrpc: "2.0",
+    id: message.id,
+    result: message.params?._meta?.["io.modelcontextprotocol/protocolVersion"]
+      ? { ...result, resultType: "complete", ...(list ? { ttlMs: 0, cacheScope: "private" } : {}) }
+      : result
+  });
+  const toolError = (message, text) => answer(message, { content: [{ type: "text", text }], isError: true });
 
   const pending = new Map(); // client request id → method whose response we change
   const internal = new Map(); // our own requests to REA
@@ -249,7 +259,7 @@ function serve() {
   async function lazyList(message) {
     try {
       const tools = await loadCatalog(message);
-      toClient({ jsonrpc: "2.0", id: message.id, result: { tools: [...gatewayDefinitions(groupIds), ...tools.filter((t) => direct.has(t.name))] } });
+      answer(message, { tools: [...gatewayDefinitions(groupIds), ...tools.filter((t) => direct.has(t.name))] }, { list: true });
     } catch (e) {
       toClient({ jsonrpc: "2.0", id: message.id, error: { code: -32603, message: `REA did not list its tools: ${e.message}` } });
     }
@@ -262,21 +272,21 @@ function serve() {
       const tools = await loadCatalog(message);
       if (name === "rea_call" || name === "rea_call_change") {
         const target = args.name;
-        if (typeof target !== "string" || !target) return toolError(message.id, `Give the REA tool's name: ${name} {name: "...", arguments: {...}}.`);
+        if (typeof target !== "string" || !target) return toolError(message, `Give the REA tool's name: ${name} {name: "...", arguments: {...}}.`);
         const tool = tools.find((t) => t.name === target);
         if (!tool) {
-          return toolError(message.id, `REA tool ${target} is not available on this server (${label}). ` +
+          return toolError(message, `REA tool ${target} is not available on this server (${label}). ` +
             "It may be outside this server's tool groups: AntiGem Settings → REA → Tool groups, or choose more groups for the server. See rea_tools.");
         }
-        if (name === "rea_call" && changesThings(tool)) return toolError(message.id, `${target} changes things: run it with rea_call_change.`);
-        if (name === "rea_call_change" && !changesThings(tool)) return toolError(message.id, `${target} does not change anything: run it with rea_call.`);
+        if (name === "rea_call" && changesThings(tool)) return toolError(message, `${target} changes things: run it with rea_call_change.`);
+        if (name === "rea_call_change" && !changesThings(tool)) return toolError(message, `${target} does not change anything: run it with rea_call.`);
         // Same request id: REA's answer goes straight back to the agent
         return toChild({ ...message, params: { ...message.params, name: target, arguments: args.arguments ?? {} } });
       }
       const text = name === "rea_tools" ? listText(tools, groups, direct, reaInstructions, args) : infoText(tools, args);
-      toClient({ jsonrpc: "2.0", id: message.id, result: { content: [{ type: "text", text }] } });
+      answer(message, { content: [{ type: "text", text }] });
     } catch (e) {
-      toolError(message.id, `REA did not answer: ${e.message}`);
+      toolError(message, `REA did not answer: ${e.message}`);
     }
   }
 
@@ -299,7 +309,7 @@ function serve() {
         const name = message.params?.name;
         if (MODE === "lazy" && GATEWAYS.has(name)) return void gateway(message);
         if (!allowed(name)) {
-          return toolError(message.id, `REA tool ${name} is not in this server's tool groups (${label}). ` +
+          return toolError(message, `REA tool ${name} is not in this server's tool groups (${label}). ` +
             "Add it to a group in AntiGem Settings → REA → Tool groups, or choose more groups for this MCP server, then restart the server.");
         }
       }
