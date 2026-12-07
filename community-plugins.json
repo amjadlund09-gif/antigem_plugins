@@ -2,5 +2,139 @@
   "name": "AntiGem community plugins",
   "format": 1,
   "about": "Plugins that stay in their authors' repositories, pinned to the reviewed commit. Made by tools/community.py: don't edit by hand.",
-  "plugins": []
+  "plugins": [
+    {
+      "path": "community/blender-forge",
+      "id": "blender-forge",
+      "name": "Blender Forge · AI 3D Model & Camera Studio",
+      "version": "5.0.0-beta",
+      "description": "Blender Forge turns a sentence into real 3D assets: low-poly GLB, OBJ+MTL, STL, USD/USDZ, 3MF and Minecraft models; a ready-to-run Blender 4.x/5.x scene with PBR materials, lights and an animated camera; offline WebGL preview; CPU-rendered PNG stills, 360-degree turntable GIFs and AVI video; keyframe animations with per-part motion; 17 procedural material presets and per-part colours; 51 model families; batch asset packs, game-ready LODs and collision meshes; baked PBR texture atlases; WhatsApp-ready share bundles; smooth subdivision, symmetry/mirror, boolean CSG, eroded terrain pro, SVG-to-3D, lithophane photo relief and parametric buildings; papercraft nets, print checks, mesh repair, model passports, prompt gallery, history/remix, 3D text and render queue; geometry passes, mood grading, toon bands, fake AO and camera waypoints; Hinglish/Hindi prompt parsing; GLB/OBJ/STL import & optimize; one-click game-ready packs with Unity/Godot/Unreal/Three.js presets; plus bundled skills for 3D modelling and building/debugging Blender for Android. 75 MCP tools, 12 skills.",
+      "icon": "https://raw.githubusercontent.com/amjadlund09-gif/antigem-plugins/55709223763a6235b7d5eba6870aa111a31fad7b/blender-forge/icon.png",
+      "owner": "amjadlund09-gif",
+      "updated": "2026-12-07T06:31:05Z",
+      "source": {
+        "repo": "amjadlund09-gif/antigem-plugins",
+        "commit": "55709223763a6235b7d5eba6870aa111a31fad7b",
+        "path": "blender-forge",
+        "tree": "65d4e2c2a5d990240fb1bc394b5c7fdd0d3a5d0b"
+      },
+      "files": [
+        {
+          "path": "LICENSE",
+          "size": 17992,
+          "sha256": "f2703dec1b0118070caabd3302e21738c00211b0cc3260dbeb1168d6eda726b7"
+        },
+        {
+          "path": "README.md",
+          "size": 19675,
+          "sha256": "0dd5cff0e71c7f4194293e1f9a1fa6c1aae1c854723aa469d92865c27c223a36"
+        },
+        {
+          "path": "icon.png",
+          "size": 7189,
+          "sha256": "d7935e5e7994cc689e0274dfc37cab26cd542bfa4cef5cbef891cdb568128cf7"
+        },
+        {
+          "path": "icon.svg",
+          "size": 1018,
+          "sha256": "0e2d32f1eef1e8ec2ee27555bc6f5f51f310913c9148099bd7663fa93744d15a"
+        },
+        {
+          "path": "manifest.json",
+          "size": 504296,
+          "sha256": "ea511552739232fbfb26a9f7dd73fe59c7d57eb272f8d0b200ba81c798a325ba"
+        },
+        {
+          "path": "plugin.json",
+          "size": 4733,
+          "sha256": "c023a759bdf86379609dcd74d12c4ba5f42b2311646378375b03096a9703adee"
+        },
+        {
+          "path": "skills/blender-3d-model-animation.md",
+          "size": 4919,
+          "sha256": "2968c0e8b72020990c76e8ad8ae255260380c186ebebd106003c178126b965e8"
+        },
+        {
+          "path": "skills/blender-android.md",
+          "size": 8449,
+          "sha256": "091b720a6d16aa45fbc68e3ebb4e8e6e3d9d7198aa8551b1271bd0398aa24938"
+        },
+        {
+          "path": "skills/blender-cameras.md",
+          "size": 4927,
+          "sha256": "8bcd65182a0cd965210456f4fb8e2fdf8c0df765773f0455cf43827545569f74"
+        },
+        {
+          "path": "skills/blender-files-and-paths.md",
+          "size": 3362,
+          "sha256": "9f04bb81b629cf1afc39faf82f6c0cd0d526f3d34b68838cfe463ef213e89b2c"
+        },
+        {
+          "path": "skills/blender-forge.md",
+          "size": 20977,
+          "sha256": "dd123c2c3ac3e7e77c11bc85b4e81c7270dd40c82cbebef2db34decbe07ef549"
+        },
+        {
+          "path": "skills/blender-forge/reference/ANDROID_AI_GUIDE.md",
+          "size": 79565,
+          "sha256": "4e7e23a4a9bb0a766152cd3fdcd8caac3d8d6fa6246b0f730e7f897d4c7b39f3"
+        },
+        {
+          "path": "skills/blender-forge/reference/README.md",
+          "size": 1258,
+          "sha256": "64bc4d3107f0a7dba82137bcc5dda5b35c6f9aa02f7f3bd14c5cf91bf6fc0748"
+        },
+        {
+          "path": "skills/blender-forge/reference/android-build-SKILL.md",
+          "size": 9378,
+          "sha256": "6f75e03d3ac8b04e7c6877034b471a05742810a8a5d8d0952576688c6877dd51"
+        },
+        {
+          "path": "skills/blender-forge/reference/android-crash-debug-SKILL.md",
+          "size": 7016,
+          "sha256": "a086f7ee79bfd1330e34f8a5b806ae5c7b739f193dfd5ea2df4be9e584368bfd"
+        },
+        {
+          "path": "skills/blender-game-tools.md",
+          "size": 9942,
+          "sha256": "3698d2cfee3a64a9c1cb483ae0b9948186a1bdab8c8651f1ca5b92820fb909c8"
+        },
+        {
+          "path": "skills/blender-import-tools.md",
+          "size": 4680,
+          "sha256": "2c323f4aa00f22b718ac6108f43767449cf6c1719b263377e70696d9a13f08f7"
+        },
+        {
+          "path": "skills/blender-modeling.md",
+          "size": 8229,
+          "sha256": "a21342519abeacf5ebc458b007cf54ed34429e3d01dcdc7f2b1fabd9a3d84af8"
+        },
+        {
+          "path": "skills/blender-pack-tools.md",
+          "size": 12478,
+          "sha256": "b7e522d64788b15cb8242fcd00b855e4811b049eaa27d15da14147cbc048e0f6"
+        },
+        {
+          "path": "skills/blender-scene.md",
+          "size": 5011,
+          "sha256": "459596f710421d41aef11f2c31f9c4dbc0cca8fed06e754b988ae9d9db5dee29"
+        },
+        {
+          "path": "skills/blender-studio-tools.md",
+          "size": 7418,
+          "sha256": "f47aebe22a72732e20ab7307415a65c9fe1e8d95e5db4a086f25d3255e1d515c"
+        },
+        {
+          "path": "skills/blender-v4-studio.md",
+          "size": 15458,
+          "sha256": "af1de810df649ad30189648ba884099da9c9d1d3259cff28e5c951686fbe8916"
+        },
+        {
+          "path": "worker.js",
+          "size": 835107,
+          "sha256": "9bac38e0e43bc6d1385e98d0b3ef1343d59dc4dba79b80f69bb92770467339ee"
+        }
+      ]
+    }
+  ]
 }
