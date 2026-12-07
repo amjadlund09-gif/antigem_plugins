@@ -7,16 +7,16 @@
       "path": "community/blender-forge",
       "id": "blender-forge",
       "name": "Blender Forge · AI 3D Model & Camera Studio",
-      "version": "5.0.0-beta",
-      "description": "Blender Forge turns a sentence into real 3D assets: low-poly GLB, OBJ+MTL, STL, USD/USDZ, 3MF and Minecraft models; a ready-to-run Blender 4.x/5.x scene with PBR materials, lights and an animated camera; offline WebGL preview; CPU-rendered PNG stills, 360-degree turntable GIFs and AVI video; keyframe animations with per-part motion; 17 procedural material presets and per-part colours; 51 model families; batch asset packs, game-ready LODs and collision meshes; baked PBR texture atlases; WhatsApp-ready share bundles; smooth subdivision, symmetry/mirror, boolean CSG, eroded terrain pro, SVG-to-3D, lithophane photo relief and parametric buildings; papercraft nets, print checks, mesh repair, model passports, prompt gallery, history/remix, 3D text and render queue; geometry passes, mood grading, toon bands, fake AO and camera waypoints; Hinglish/Hindi prompt parsing; GLB/OBJ/STL import & optimize; one-click game-ready packs with Unity/Godot/Unreal/Three.js presets; plus bundled skills for 3D modelling and building/debugging Blender for Android. 75 MCP tools, 12 skills.",
-      "icon": "https://raw.githubusercontent.com/amjadlund09-gif/antigem-plugins/55709223763a6235b7d5eba6870aa111a31fad7b/blender-forge/icon.png",
+      "version": "6.0.0",
+      "description": "Blender Forge turns a sentence into real 3D assets: low-poly GLB, OBJ+MTL, STL, USD/USDZ, 3MF and Minecraft models; a ready-to-run Blender 4.x/5.x scene with PBR materials, lights and an animated camera; offline WebGL preview; CPU-rendered PNG stills, 360-degree turntable GIFs and AVI video; keyframe animations with per-part motion; 17 procedural material presets and per-part colours; 51 model families; batch asset packs, game-ready LODs and collision meshes; baked PBR texture atlases; WhatsApp-ready share bundles; smooth subdivision, symmetry/mirror, boolean CSG, eroded terrain pro, SVG-to-3D, lithophane photo relief and parametric buildings; papercraft nets, print checks, mesh repair, model passports, prompt gallery, history/remix, 3D text and render queue; geometry passes, mood grading, toon bands, fake AO and camera waypoints; Hinglish/Hindi prompt parsing; GLB/OBJ/STL import & optimize; one-click game-ready packs with Unity/Godot/Unreal/Three.js presets; plus bundled skills for 3D modelling and building/debugging Blender for Android. v6.0.0 adds ten studio tools: auto-rig with real skeletal animation and skinned GLB, photo-to-PBR material scanner, Scene Director 2.0 multi-object rooms, Game Export 2.0 for Unity/Godot/Unreal, photo-to-3D statues, 3D Print Pro hollowing/supports/coupons/bed packing, destruction and rigid-body bake, a multi-shot sequencer with titles, a generated Blender bridge add-on and Model Doctor 2.0 retopo/texture bake. 85 MCP tools, 13 skills.",
+      "icon": "https://raw.githubusercontent.com/amjadlund09-gif/antigem-plugins/12a3f0493779c5c8dff19066dcf4f0be29c978ad/blender-forge/icon.png",
       "owner": "amjadlund09-gif",
-      "updated": "2026-12-07T06:31:05Z",
+      "updated": "2026-12-07T18:44:49Z",
       "source": {
         "repo": "amjadlund09-gif/antigem-plugins",
-        "commit": "55709223763a6235b7d5eba6870aa111a31fad7b",
+        "commit": "12a3f0493779c5c8dff19066dcf4f0be29c978ad",
         "path": "blender-forge",
-        "tree": "65d4e2c2a5d990240fb1bc394b5c7fdd0d3a5d0b"
+        "tree": "dd0579fc795bd37b6f134347b833ff904e3109d3"
       },
       "files": [
         {
@@ -26,8 +26,8 @@
         },
         {
           "path": "README.md",
-          "size": 19675,
-          "sha256": "0dd5cff0e71c7f4194293e1f9a1fa6c1aae1c854723aa469d92865c27c223a36"
+          "size": 25326,
+          "sha256": "7311ffa0219abaa14be1954e0637670b7e0cd6c297404993dde31035ca584210"
         },
         {
           "path": "icon.png",
@@ -41,13 +41,13 @@
         },
         {
           "path": "manifest.json",
-          "size": 504296,
-          "sha256": "ea511552739232fbfb26a9f7dd73fe59c7d57eb272f8d0b200ba81c798a325ba"
+          "size": 301616,
+          "sha256": "495adf3d6c60291528c8897a7bcf139a105bcf5940dfcbc6980033386521b476"
         },
         {
           "path": "plugin.json",
-          "size": 4733,
-          "sha256": "c023a759bdf86379609dcd74d12c4ba5f42b2311646378375b03096a9703adee"
+          "size": 5141,
+          "sha256": "9618c43ea78d5fbd73ada37b36069403b1ca16f6cf37a6bbb82b6fb1eedf556d"
         },
         {
           "path": "skills/blender-3d-model-animation.md",
@@ -130,9 +130,14 @@
           "sha256": "af1de810df649ad30189648ba884099da9c9d1d3259cff28e5c951686fbe8916"
         },
         {
+          "path": "skills/blender-v6-studio.md",
+          "size": 9305,
+          "sha256": "b059242c03c65d3410baef7a5a5a949c7c471ef0863f5b5ad59a5bdbc1b67b53"
+        },
+        {
           "path": "worker.js",
-          "size": 835107,
-          "sha256": "9bac38e0e43bc6d1385e98d0b3ef1343d59dc4dba79b80f69bb92770467339ee"
+          "size": 969144,
+          "sha256": "fb6804d6c005d25478bc17bc19df891bfe9ed989fdd763b1c074d322e68f4d49"
         }
       ]
     }
