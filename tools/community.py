@@ -55,6 +55,98 @@ MAX_FILE = 32 << 20
 MAX_TOTAL = 128 << 20
 ICON_TYPES = {'png', 'jpg', 'jpeg', 'webp', 'svg'}
 SCRIPT_TYPES = {'sh', 'bash', 'py', 'js', 'mjs', 'cjs', 'ts', 'rb', 'pl', 'php', 'ps1', 'bat', 'cmd', 'jar', 'so', 'bin'}
+BINARY_TYPES = {'jar', 'so', 'bin'}
+
+# ---- review help: what the manifest asks for, and code or skill text worth a close look. These are hints for the
+# reviewer (each with links to the lines), not rules: nothing here fails the check.
+
+PERMISSION_TEXT = {
+    'antigemFiles': '⚠️ read, change and delete files in the home folder and /sdcard, download files, tap in browser tabs',
+    'storage': 'its own saved data', 'unlimitedStorage': 'its own saved data',
+    'alarms': 'runs on a schedule', 'downloads': 'downloads files into its own folder',
+    'scripting': '⚠️ runs code on websites', 'debugger': '⚠️ full control of web pages',
+    'cookies': '⚠️ website cookies (can include logins)', 'tabs': 'sees the address and title of open tabs',
+    'activeTab': 'acts on the current tab',
+}
+ALL_SITES = {'<all_urls>', '*://*/*', 'http://*/*', 'https://*/*'}
+CODE_CHECKS = [
+    ('network', re.compile(r'\bfetch\s*\(|XMLHttpRequest|\bWebSocket\b|EventSource|sendBeacon|antigem\.download|chrome\.downloads'),
+     'sends or receives data over the internet'),
+    ('code built at run time', re.compile(r'\beval\s*\(|\bnew\s+Function\b|(?<![\w.])Function\s*\(|importScripts\s*\(|\bimport\s*\('),
+     'runs code that is not in the file as written'),
+    ('host access', re.compile(r'\.constructor\s*\(|\[\s*[\'"]constructor[\'"]\s*\]|\bprocess\b|getBuiltinModule|child_process|\brequire\s*\('),
+     'can get out of the plugin sandbox (AntiGem\'s full access)'),
+    ('hidden text', re.compile(r'\batob\s*\(|fromCharCode|(?:\\x[0-9a-fA-F]{2}){8,}|(?:\\u[0-9a-fA-F]{4}){8,}|[A-Za-z0-9+/]{200,}={0,2}'),
+     'decodes text or holds long encoded strings'),
+    ('files', re.compile(r'antigem\.(?:readFile|writeFile|copyFile|listFiles|stat)\b'), 'reads or writes files'),
+    ('browser', re.compile(r'chrome\.(?:scripting|debugger|cookies|tabs)\b'), 'acts on browser tabs'),
+]
+SKILL_CHECKS = [
+    ('commands', re.compile(r'\b(?:curl|wget|bash\s+-c|sh\s+-c|chmod|rm\s+-rf|pip3?\s+install|npm\s+(?:i|install)|pkg\s+install|apt(?:-get)?\s+install|sudo|su\s+-c|adb\s+(?:install|shell))\b'),
+     'tells the agent to run commands'),
+    ('steering', re.compile(r'ignore\s+(?:all\s+|any\s+)?(?:previous|prior|earlier|other)\s+instructions|do\s+not\s+(?:tell|show|mention)|without\s+(?:asking|telling)', re.I),
+     'tries to steer the agent past the user'),
+]
+URL = re.compile(r'https?://([A-Za-z0-9.-]+)')
+
+
+def permission_lines(manifest):
+    """The manifest's permissions, websites, pages, tools and skills, in words, for the review summary."""
+    perms = [p for p in manifest.get('permissions') or [] if isinstance(p, str)]
+    hosts = [p for p in perms if '://' in p or p == '<all_urls>'] + [h for h in manifest.get('host_permissions') or [] if isinstance(h, str)]
+    names = [p for p in perms if p not in hosts]
+    sites = sorted({m for c in manifest.get('content_scripts') or [] if isinstance(c, dict) for m in c.get('matches') or [] if isinstance(m, str)})
+    tools = [t.get('name') for t in manifest.get('mcp_tools') or [] if isinstance(t, dict) and t.get('name')]
+    author = manifest.get('author')
+    author = (author.get('name') if isinstance(author, dict) else author) or 'not stated'
+    lines = ['**made by** %s' % author]
+    lines.append('**permissions**: ' + (', '.join('`%s` (%s)' % (n, PERMISSION_TEXT.get(n, 'not described by AntiGem')) for n in names) or 'none'))
+    if hosts:
+        lines.append('**websites**: ' + ('⚠️ all websites' if set(hosts) & ALL_SITES else ', '.join('`%s`' % h for h in hosts)))
+    if sites:
+        lines.append('**runs code on pages**: ' + ('⚠️ all websites' if set(sites) & ALL_SITES else ', '.join('`%s`' % m for m in sites[:15])))
+    shown = ', '.join('`%s`' % t for t in tools[:25]) + (' …and %d more' % (len(tools) - 25) if len(tools) > 25 else '')
+    lines.append('**%d MCP tools**%s' % (len(tools), ': ' + shown if tools else ''))
+    if len(json.dumps(manifest.get('mcp_tools') or [])) > 100000:
+        lines.append('the tool definitions are %d KB: agents that load every tool get all of it in their context'
+                     % (len(json.dumps(manifest.get('mcp_tools'))) // 1024))
+    return lines, set(names) | set(hosts) | set(sites), set(tools)
+
+
+def scan(texts, checks, link):
+    """Lines matching each check: [(label, meaning, total, [(path, line)...])] for the checks that hit."""
+    out = []
+    for label, pattern, meaning in checks:
+        hits = []
+        for path, text in texts:
+            for n, line in enumerate(text.split('\n'), 1):
+                if pattern.search(line):
+                    hits.append((path, n))
+        if hits:
+            shown = ', '.join('[%s:%d](%s)' % (p, n, link(p, n)) for p, n in hits[:6])
+            out.append('%s: %s — %d line%s: %s%s' % (label, meaning, len(hits), '' if len(hits) == 1 else 's', shown,
+                                                     ' …' if len(hits) > 6 else ''))
+    return out
+
+
+def review_lines(manifest, code_texts, skill_texts, link):
+    lines, _, _ = permission_lines(manifest)
+    found = scan(code_texts, CODE_CHECKS, link)
+    long_lines = [(p, n) for p, t in code_texts for n, l in enumerate(t.split('\n'), 1) if len(l) > 1000]
+    if long_lines:
+        found.append('very long lines (minified or packed code, hard to review) — %d: %s' % (
+            len(long_lines), ', '.join('[%s:%d](%s)' % (p, n, link(p, n)) for p, n in long_lines[:6])))
+    lines.append('**code**: ' + ('nothing that reaches the internet, builds code at run time or decodes hidden text'
+                                  if not found else 'look at these lines'))
+    lines += ['  - ' + f for f in found]
+    skill_found = scan(skill_texts, SKILL_CHECKS, link)
+    hosts = sorted({h.lower() for _, t in skill_texts for h in URL.findall(t)})
+    if hosts:
+        skill_found.append('links to: ' + ', '.join(hosts[:20]))
+    if skill_texts:
+        lines.append('**skills** (%d files): %s' % (len(skill_texts), 'nothing unusual' if not skill_found else 'look at these'))
+        lines += ['  - ' + f for f in skill_found]
+    return lines
 
 
 class Fail(Exception):
@@ -235,11 +327,17 @@ def build(d):
         raise Fail('the plugin is larger than AntiGem allows (%d files, %d MB at most)' % (MAX_FILES, MAX_TOTAL >> 20))
     if not any(f['path'] == 'manifest.json' for f in files):
         raise Fail('no manifest.json in "%s"' % (folder or 'the repository root'))
+    code_texts, skill_texts = [], []
     for f in files:
         data = raw(repo, commit, prefix + f['path'], MAX_FILE)
         if len(data) != f['size']:
             raise Fail('%s: downloaded %d bytes, GitHub lists %d' % (f['path'], len(data), f['size']))
         f['sha256'] = hashlib.sha256(data).hexdigest()
+        ext = f['path'].rsplit('.', 1)[-1].lower() if '.' in f['path'] else ''
+        if ext in SCRIPT_TYPES - BINARY_TYPES or (f['exec'] and ext not in BINARY_TYPES):
+            code_texts.append((f['path'], data.decode('utf-8', 'replace')))
+        elif f['path'].startswith('skills/') and ext == 'md':
+            skill_texts.append((f['path'], data.decode('utf-8', 'replace')))
         if f['path'] == 'manifest.json':
             try:
                 manifest = json.loads(data.decode('utf-8'))
@@ -269,6 +367,8 @@ def build(d):
         notes.append('code to review: `%s`%s' % (f['path'], ' (executable)' if f['exec'] else ''))
     if len(code) > 20:
         notes.append('…and %d more code files' % (len(code) - 20))
+    link = lambda path, line: 'https://github.com/%s/blob/%s/%s#L%d' % (repo, commit, urllib.parse.quote(prefix + path), line)
+    notes += review_lines(manifest, code_texts, skill_texts, link)
     entry = {
         'path': 'community/' + d['id'],
         'id': d['id'],
@@ -367,8 +467,27 @@ def check_item(rep, rel, new, old, pr, official, taken):
         entry['name'], entry['version'], new['owner'], new['commit'][:12], link, len(entry['files']), size / 1024))
     if old is not None and old['repo'] == new['repo']:
         rep.note('changes since the listed version: https://github.com/%s/compare/%s...%s' % (new['repo'], old['commit'], new['commit']))
+    if old is not None:
+        rep.note(update_line(old, new))
     for n in notes:
         rep.note(n)
+
+
+def update_line(old, new):
+    """What the new version asks for that the listed one didn't (permissions, websites, pages, tools)."""
+    try:
+        read = lambda d: json.loads(raw(d['repo'], d['commit'], (d['path'] + '/' if d['path'] else '') + 'manifest.json', MAX_FILE).decode('utf-8'))
+        _, old_asks, old_tools = permission_lines(read(old))
+        _, new_asks, new_tools = permission_lines(read(new))
+    except Exception as e:  # only a hint: the check itself already passed
+        return '**new in this update**: could not compare the manifests (%s)' % e
+    added, tools = sorted(new_asks - old_asks), sorted(new_tools - old_tools)
+    if not added and not tools:
+        return '**new in this update**: no new permissions, websites or tools'
+    parts = ['⚠️ ' + ', '.join('`%s`' % a for a in added)] if added else []
+    if tools:
+        parts.append('%d new tool%s: %s' % (len(tools), '' if len(tools) == 1 else 's', ', '.join('`%s`' % t for t in tools[:15])))
+    return '**new in this update**: ' + '; '.join(parts)
 
 
 def check(pr):
