@@ -7,16 +7,16 @@
       "path": "community/blender-forge",
       "id": "blender-forge",
       "name": "Blender Forge · AI 3D Model & Camera Studio",
-      "version": "5.0.0-beta",
-      "description": "Blender Forge turns a sentence into real 3D assets: low-poly GLB, OBJ+MTL, STL, USD/USDZ, 3MF and Minecraft models; a ready-to-run Blender 4.x/5.x scene with PBR materials, lights and an animated camera; offline WebGL preview; CPU-rendered PNG stills, 360-degree turntable GIFs and AVI video; keyframe animations with per-part motion; 17 procedural material presets and per-part colours; 51 model families; batch asset packs, game-ready LODs and collision meshes; baked PBR texture atlases; WhatsApp-ready share bundles; smooth subdivision, symmetry/mirror, boolean CSG, eroded terrain pro, SVG-to-3D, lithophane photo relief and parametric buildings; papercraft nets, print checks, mesh repair, model passports, prompt gallery, history/remix, 3D text and render queue; geometry passes, mood grading, toon bands, fake AO and camera waypoints; Hinglish/Hindi prompt parsing; GLB/OBJ/STL import & optimize; one-click game-ready packs with Unity/Godot/Unreal/Three.js presets; plus bundled skills for 3D modelling and building/debugging Blender for Android. 75 MCP tools, 12 skills.",
-      "icon": "https://raw.githubusercontent.com/amjadlund09-gif/antigem-plugins/55709223763a6235b7d5eba6870aa111a31fad7b/blender-forge/icon.png",
+      "version": "8.0.0",
+      "description": "Blender Forge turns a sentence into real 3D assets on disk: low-poly GLB/OBJ/STL/USD/USDZ/3MF/Minecraft models, ready-to-run Blender scenes with PBR materials and animated cameras, offline WebGL previews, PNG stills, 360° turntables, keyframe animation, game-ready LODs, baked PBR atlases, 3D print checks, rigs, material scans, anime/toon assets and environment scatter. v8 exposes 8 MCP tools — 6 category hubs plus blender_tools discovery and blender_call compatibility — covering 90 actions, with 16 bundled skills including Code Frames anime-scenes and anime-rain.",
+      "icon": "https://raw.githubusercontent.com/amjadlund09-gif/antigem-plugins/f0ad568ef210323e91488db118570bfc7db727e5/blender-forge/icon.png",
       "owner": "amjadlund09-gif",
-      "updated": "2026-12-07T06:31:05Z",
+      "updated": "2026-12-09T02:20:35Z",
       "source": {
         "repo": "amjadlund09-gif/antigem-plugins",
-        "commit": "55709223763a6235b7d5eba6870aa111a31fad7b",
+        "commit": "f0ad568ef210323e91488db118570bfc7db727e5",
         "path": "blender-forge",
-        "tree": "65d4e2c2a5d990240fb1bc394b5c7fdd0d3a5d0b"
+        "tree": "6f42a99c2343caf4d1d11074d061c3edb80ab992"
       },
       "files": [
         {
@@ -26,8 +26,8 @@
         },
         {
           "path": "README.md",
-          "size": 19675,
-          "sha256": "0dd5cff0e71c7f4194293e1f9a1fa6c1aae1c854723aa469d92865c27c223a36"
+          "size": 29528,
+          "sha256": "337cc5b84970b187ff2fec3f365f5ed4087fcae6efe11fdca02f0050ca40c7d5"
         },
         {
           "path": "icon.png",
@@ -41,38 +41,248 @@
         },
         {
           "path": "manifest.json",
-          "size": 504296,
-          "sha256": "ea511552739232fbfb26a9f7dd73fe59c7d57eb272f8d0b200ba81c798a325ba"
+          "size": 9841,
+          "sha256": "e9d8b2613eafa7db33d810a5572a00a37dc89d89b4810b25b53ce05d00c92fe8"
         },
         {
           "path": "plugin.json",
-          "size": 4733,
-          "sha256": "c023a759bdf86379609dcd74d12c4ba5f42b2311646378375b03096a9703adee"
+          "size": 5105,
+          "sha256": "c232944d36b07fae438ea7228d83d8d4a087c4388755cd887755a91dcd4ba92d"
+        },
+        {
+          "path": "skills/anime-rain.md",
+          "size": 8753,
+          "sha256": "5b4bb18d4b07fc0bc3f31fbf4792f50d9b7d1d684e3243148edc4de20ebdca32"
+        },
+        {
+          "path": "skills/anime-rain/LICENSE",
+          "size": 1068,
+          "sha256": "6549d17192db6044b91909fac7659510367b56a13ff79b7ba3df51f00fdde369"
+        },
+        {
+          "path": "skills/anime-rain/README.md",
+          "size": 2146,
+          "sha256": "3d166e8b16daf2e2042e02e804cd61a85ec4a11b836c06737d9be1c8f96b5db9"
+        },
+        {
+          "path": "skills/anime-rain/SKILL.md",
+          "size": 8699,
+          "sha256": "2911998b381eda6c3767d746fd594f034d84e80cf7aefea37b2a58d47bfe3bf0"
+        },
+        {
+          "path": "skills/anime-rain/engine/Root.example.tsx",
+          "size": 1710,
+          "sha256": "58ad2f1810aed5809f88b41fdef6b444883a17d6beb1d344e219335d065a6d81"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/hillside/clouds.ts",
+          "size": 7401,
+          "sha256": "5122b9bde47a7155205effcdfdef542db6014cb84be529bd2dc18f603bf44bb8"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/hillside/grass.ts",
+          "size": 5734,
+          "sha256": "7794f8a004bf94f0d9ab092956ffd1cad4fad76d53b7eb60ce46b09670284f6c"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/hillside/trees.ts",
+          "size": 14182,
+          "sha256": "35e1cde4b3910b90e417d6e33d255335e12c28e06d3faa4b471bad73cf5baaa8"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/hillside/wind.ts",
+          "size": 5793,
+          "sha256": "25ecb34710e44bed433d17f9ba75bfa84ea8d4d0d31dbc22d756e26a2db9bfbf"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/rain/PondScene.tsx",
+          "size": 1111,
+          "sha256": "12fa33533ef89ff7a9de409a3dc2481217ac4bccf2dd0181ada63a96ff3cee3c"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/rain/RainScene.tsx",
+          "size": 1040,
+          "sha256": "b120669d0455866bc36981027d3ecd1f00ccf8b0fcb322715822a1e2855ea570"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/rain/cam.ts",
+          "size": 4352,
+          "sha256": "fb523b6e6b7c45f3baa684c7a1c3debf81de20efa6744db9e681ff3ef1f17f02"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/rain/cozy/compositeCozy.ts",
+          "size": 47120,
+          "sha256": "ca233ae6afe1f6224e5e5551da42a36efea4cc7610f2abcbc14395641ca91d28"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/rain/cozy/paintCozy.ts",
+          "size": 79698,
+          "sha256": "7a819419cd54337432caa73d70e20f6ab8b404c4f55ebebaf09671819014d5f8"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/rain/pond/pond.ts",
+          "size": 65936,
+          "sha256": "115fde906378eccfb914f9ca01a0a998718177b5485c9734a87e7e7a8241b3e7"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/rain/rain.ts",
+          "size": 15664,
+          "sha256": "56be50da3d68f932f417308e876ab64c5141d0487e8e4a91f994cae697de9e75"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/tree/paintTree2.ts",
+          "size": 53947,
+          "sha256": "f9336a19e3c00e4755e3ced8ebc7349f0af7a8503cfb9ddc34fb350fa652affa"
+        },
+        {
+          "path": "skills/anime-rain/engine/anime/tree/species.ts",
+          "size": 3971,
+          "sha256": "9b3086a8400cdb204a0cd341e9945d36cdb674ebd689905277f92d714d8dfad9"
+        },
+        {
+          "path": "skills/anime-scenes.md",
+          "size": 6630,
+          "sha256": "c86dd35452f2241a3660556b2915ba35cad5ebf03dab35c99acfe50ade7c11b0"
+        },
+        {
+          "path": "skills/anime-scenes/LICENSE",
+          "size": 1068,
+          "sha256": "6549d17192db6044b91909fac7659510367b56a13ff79b7ba3df51f00fdde369"
+        },
+        {
+          "path": "skills/anime-scenes/README.md",
+          "size": 1324,
+          "sha256": "0e4f5189b490934fd1b9ac4651daef644a080de46f09672d0901fac89a457f5c"
+        },
+        {
+          "path": "skills/anime-scenes/SKILL.md",
+          "size": 5802,
+          "sha256": "f99e1f9fb65e19b791a3ca2dbdeaece6d673e9718628ba5339c431104794d8bc"
+        },
+        {
+          "path": "skills/anime-scenes/anime-bushes/SKILL.md",
+          "size": 2094,
+          "sha256": "719b0767f26894009b27a6c9945f921469ab1e3ff79f978cd4cfc64bbed5f7ff"
+        },
+        {
+          "path": "skills/anime-scenes/anime-clouds/SKILL.md",
+          "size": 3328,
+          "sha256": "0e47d2b2ff7a673ee887de4114ef02dcd92fb6b9b8bacc943c6410f6f0e76c88"
+        },
+        {
+          "path": "skills/anime-scenes/anime-grass/SKILL.md",
+          "size": 3747,
+          "sha256": "42aadd81fdcd73ed87295b254021241dc16deeb162c2bb0c40d0cb62be96e345"
+        },
+        {
+          "path": "skills/anime-scenes/anime-poles/SKILL.md",
+          "size": 2558,
+          "sha256": "1ac1418909c6b81cfaa6bc1e4de5c81f50132e192277cb5a56690a97ed640400"
+        },
+        {
+          "path": "skills/anime-scenes/anime-trees/SKILL.md",
+          "size": 13843,
+          "sha256": "fe22055b3c7c5bea8861a2bfba52687eec5af910cff038c1fe05f6d3f48e8047"
+        },
+        {
+          "path": "skills/anime-scenes/engine/Root.example.tsx",
+          "size": 1761,
+          "sha256": "a9e986d4e34fe508b68ea76bf7510f66d1da4f8cd7d330ebb534485bb53a9520"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/WindScene.tsx",
+          "size": 9196,
+          "sha256": "d73bfde6b73bc70429dfd8ecafd805f8993ebbb7f27a1c4d51a5a795670bede2"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/forest/Forest.tsx",
+          "size": 1289,
+          "sha256": "36b71926ec36e3074311338fa9ed03932e4b2fe1405f05ffae384c86f2a988d9"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/forest/meadowSet.ts",
+          "size": 15972,
+          "sha256": "3329c48d4135ec4f7864a089944635511de8a74bddebc9e7dcb8c94be8caefe7"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/forest/paintForest.ts",
+          "size": 62873,
+          "sha256": "b5cf98de5c2297f5e264d60d1e56ada2e95e3a54d1d52a224ca9af3342fc0d74"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/hillside/Hillside.tsx",
+          "size": 1100,
+          "sha256": "74aa6b61d4adb58812e8e08a8ed1fc7d3c78974cd6c8bdf9d04d942505325c21"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/hillside/clouds.ts",
+          "size": 7401,
+          "sha256": "5122b9bde47a7155205effcdfdef542db6014cb84be529bd2dc18f603bf44bb8"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/hillside/grass.ts",
+          "size": 5734,
+          "sha256": "7794f8a004bf94f0d9ab092956ffd1cad4fad76d53b7eb60ce46b09670284f6c"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/hillside/hero.ts",
+          "size": 1964,
+          "sha256": "acdf6af1be860eb66e7b8a8e17bd25c9079b902cdf7f0242ed02aedf6f5c3f76"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/hillside/paintHillside.ts",
+          "size": 39701,
+          "sha256": "c7dd4ba34d24a6d0db2183f2f601a9ac5507965ac8b564cd5e026298bb8b04bb"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/hillside/trees.ts",
+          "size": 14025,
+          "sha256": "ad834a58fe6681a21190a818ca0d557323da1b10c2d8fb8dcec7ddb0700ed3a5"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/hillside/wind.ts",
+          "size": 5429,
+          "sha256": "fb023ecbb49eeff955556058e1b8a69d92b2dc38e6b66351fc32e3df99699872"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/tree/TreeSpecies.tsx",
+          "size": 1518,
+          "sha256": "35aa989a4cda596f32f32f975cc2031a6d566d8f5bb10a40003c8b736b7e5e31"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/tree/paintTree2.ts",
+          "size": 53989,
+          "sha256": "8fbf3b5d1cfa0d25b4518fd1bd5c386494c98c0308e11c11ff2590e2d8daa77f"
+        },
+        {
+          "path": "skills/anime-scenes/engine/anime/tree/species.ts",
+          "size": 3971,
+          "sha256": "9b3086a8400cdb204a0cd341e9945d36cdb674ebd689905277f92d714d8dfad9"
         },
         {
           "path": "skills/blender-3d-model-animation.md",
-          "size": 4919,
-          "sha256": "2968c0e8b72020990c76e8ad8ae255260380c186ebebd106003c178126b965e8"
+          "size": 5345,
+          "sha256": "7e8c3a06a73feef923e292e3bd79ad75d0c1f02af7a0f2d10cc05252ba94adfd"
         },
         {
           "path": "skills/blender-android.md",
-          "size": 8449,
-          "sha256": "091b720a6d16aa45fbc68e3ebb4e8e6e3d9d7198aa8551b1271bd0398aa24938"
+          "size": 8875,
+          "sha256": "7945ac8383ed4a076ba367a86452812992673388ed499e8e5153a99e600e772c"
         },
         {
           "path": "skills/blender-cameras.md",
-          "size": 4927,
-          "sha256": "8bcd65182a0cd965210456f4fb8e2fdf8c0df765773f0455cf43827545569f74"
+          "size": 5353,
+          "sha256": "699c8863a22e319d2761f5fb2519434806ef1361ce62b3bbb0dc3196ec430d7c"
         },
         {
           "path": "skills/blender-files-and-paths.md",
-          "size": 3362,
-          "sha256": "9f04bb81b629cf1afc39faf82f6c0cd0d526f3d34b68838cfe463ef213e89b2c"
+          "size": 3788,
+          "sha256": "7dde2be75f2da8610cde23d36bc49d514c48e2304bb44dc9697ae4f2512a7ad4"
         },
         {
           "path": "skills/blender-forge.md",
-          "size": 20977,
-          "sha256": "dd123c2c3ac3e7e77c11bc85b4e81c7270dd40c82cbebef2db34decbe07ef549"
+          "size": 21595,
+          "sha256": "0524c1130b0483c784ff79c8389717366f35b5b0cf1085640eec118282e42d55"
         },
         {
           "path": "skills/blender-forge/reference/ANDROID_AI_GUIDE.md",
@@ -96,43 +306,53 @@
         },
         {
           "path": "skills/blender-game-tools.md",
-          "size": 9942,
-          "sha256": "3698d2cfee3a64a9c1cb483ae0b9948186a1bdab8c8651f1ca5b92820fb909c8"
+          "size": 10368,
+          "sha256": "4401e1333e6ff6b4ffb76aa2e8ba433ba9b381a7fe9243fd4d621e5b2e878fc3"
         },
         {
           "path": "skills/blender-import-tools.md",
-          "size": 4680,
-          "sha256": "2c323f4aa00f22b718ac6108f43767449cf6c1719b263377e70696d9a13f08f7"
+          "size": 5106,
+          "sha256": "74be4b6b581b0daedf847528994f100fd3c35bb0c1a761e18fc0a0f6e8e722f2"
         },
         {
           "path": "skills/blender-modeling.md",
-          "size": 8229,
-          "sha256": "a21342519abeacf5ebc458b007cf54ed34429e3d01dcdc7f2b1fabd9a3d84af8"
+          "size": 8655,
+          "sha256": "1ff20e21b07444d0af720198df65f0ed82c953aee0ce1ce26af59780f87ea121"
         },
         {
           "path": "skills/blender-pack-tools.md",
-          "size": 12478,
-          "sha256": "b7e522d64788b15cb8242fcd00b855e4811b049eaa27d15da14147cbc048e0f6"
+          "size": 12904,
+          "sha256": "1bd37f568216b6ed2ceccc646cbd9728d4473ec246890749662a4a9cc4a18aec"
         },
         {
           "path": "skills/blender-scene.md",
-          "size": 5011,
-          "sha256": "459596f710421d41aef11f2c31f9c4dbc0cca8fed06e754b988ae9d9db5dee29"
+          "size": 5437,
+          "sha256": "e7fabee3ab4b9fd9ff6579bf090839725383d04324092cb72796bcb727c40b79"
         },
         {
           "path": "skills/blender-studio-tools.md",
-          "size": 7418,
-          "sha256": "f47aebe22a72732e20ab7307415a65c9fe1e8d95e5db4a086f25d3255e1d515c"
+          "size": 7844,
+          "sha256": "b32290f2366dd0bea5777e5614961cac73a1228a9b8d417293e4a11fbf5036ac"
         },
         {
           "path": "skills/blender-v4-studio.md",
-          "size": 15458,
-          "sha256": "af1de810df649ad30189648ba884099da9c9d1d3259cff28e5c951686fbe8916"
+          "size": 15884,
+          "sha256": "5b9dd8334bfc29f09abe5e04a1d9fc03ca1b971b0878f3fad68f75bc832ada8c"
+        },
+        {
+          "path": "skills/blender-v6-studio.md",
+          "size": 9731,
+          "sha256": "5348eac4e57632448f2582938aae6dfebc8481bbccb9296d4154fdd172374f67"
+        },
+        {
+          "path": "skills/blender-v7-studio.md",
+          "size": 5917,
+          "sha256": "acc63c558dc941a30247d38408816d90aecbd25cf2813f1451046ea7929c80c8"
         },
         {
           "path": "worker.js",
-          "size": 835107,
-          "sha256": "9bac38e0e43bc6d1385e98d0b3ef1343d59dc4dba79b80f69bb92770467339ee"
+          "size": 1448990,
+          "sha256": "a4473ad369d755b063e1766c365dae2c01cebcb2e529966ee0d8b09816d89b2d"
         }
       ]
     }
